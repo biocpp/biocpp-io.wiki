@@ -11,4 +11,5 @@ A list of things we should discuss before a 1.0 release (create individual pages
   3. Should all concepts that constrain public interfaces be public? Especially the field_types have lots of requirements. I am afraid this will clutter the documentation significantly.
   4. What happens when a writer receives no record?
   * Currently, nothing happens. But it should write the header to create a valid "empty" file. → the destructor should write the header.
-  * What happens when there is no header, because e.g. you stream `reader | std::views::filter(foo) | writer;` and the filter removes all records? → The assignment/pipe operator should "unpeel" the input range and try to find out if the most-underlying range is a reader and if yes, get that that reader's header and set it.  
+  * What happens when there is no header, because e.g. you stream `reader | std::views::filter(foo) | writer;` and the filter removes all records? → The assignment/pipe operator should "unpeel" the input range and try to find out if the most-underlying range is a reader and if yes, get that that reader's header and set it.
+  5. Do we want to gracefully accept `char const *` as a string type? I am trying to do this everywhere, but it is a real hassle, because the type **is not a range**.
